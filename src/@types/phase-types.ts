@@ -1,3 +1,5 @@
+import type { Pokemon } from "#app/field/pokemon";
+import type { Phase } from "#app/phase";
 import type { PhaseConstructorMap } from "#app/phase-manager";
 
 // Intentionally export the types of everything in phase-manager, as this file is meant to be
@@ -23,3 +25,10 @@ export type PhaseClass = PhaseConstructorMap[keyof PhaseConstructorMap];
  * Union type of all phase names as strings.
  */
 export type PhaseString = keyof PhaseMap;
+
+/**
+ * Interface type representing the assumption that all phases with pokemon associated are dynamic
+ */
+export interface DynamicPhase extends Phase {
+  getPokemon(): Pokemon;
+}
