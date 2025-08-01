@@ -1,6 +1,7 @@
 import "vitest-canvas-mock";
+import { clearAllTimeouts } from "#test/test-utils/interval-helper";
 import { initTests } from "#test/test-utils/test-file-initialization";
-import { afterAll, beforeAll, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, vi } from "vitest";
 
 /** Set the timezone to UTC for tests. */
 
@@ -48,8 +49,6 @@ vi.mock("i18next", async importOriginal => {
   return await importOriginal();
 });
 
-global.testFailed = false;
-
 beforeAll(() => {
   initTests();
 });
@@ -57,4 +56,18 @@ beforeAll(() => {
 afterAll(() => {
   global.server.close();
   console.log("Closing i18n MSW server!");
+});
+
+afterEach(() => {
+  clearAllTimeouts();
+});
+
+process.on("uncaughtException", err => {
+  clearAllTimeouts();
+  throw err;
+});
+
+process.on("unhandledRejection", err => {
+  clearAllTimeouts();
+  throw err;
 });
