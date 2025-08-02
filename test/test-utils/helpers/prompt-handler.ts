@@ -30,6 +30,7 @@ interface UIPrompt {
  * Array of phases that hang whiile waiting for player input.
  * Changing UI modes during these phases will halt the phase interceptor.
  * @todo This is an extremely unintuitive solution that only works on a select few phases
+ * and does not account for UI handlers not accepting input
  */
 const endBySetMode: ReadonlyArray<PhaseString> = [
   "CommandPhase",

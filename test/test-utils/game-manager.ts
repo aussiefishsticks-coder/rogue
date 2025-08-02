@@ -104,6 +104,7 @@ export class GameManager {
       (this.scene.ui.handlers[UiMode.STARTER_SELECT] as StarterSelectUiHandler).clearStarterPreferences();
 
       // Must be run after phase interceptor has been initialized.
+      this.gameWrapper.scene = this.scene;
       this.scene.phaseManager.toTitleScreen(true);
       this.scene.phaseManager.shiftPhase();
     }
@@ -148,7 +149,7 @@ export class GameManager {
 
   /**
    * Ends the current phase immediately.
-   * @see {@linkcode PhaseManager.shiftPhase} Function to skip the next upcoming phase
+   * @see {@linkcode PhaseInterceptor.shiftPhase} Function to skip the next upcoming phase
    */
   endPhase() {
     this.scene.phaseManager.getCurrentPhase()?.end();
