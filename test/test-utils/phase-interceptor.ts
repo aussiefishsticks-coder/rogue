@@ -61,7 +61,6 @@ export class PhaseInterceptor {
    * @param runTarget - Whether or not to run the target phase before resolving; default `true`
    * @returns A Promise that resolves once {@linkcode target} has been reached.
    * @todo remove `Constructor` from type signature in favor of phase strings
-   * @see {@linkcode toUIMode} Method for transitioning to a specific {@linkcode UiMode}
    * @remarks
    * This will not resolve for *any* reason until the target phase has been reached.
    * @example
