@@ -147,7 +147,8 @@ export class GameManager {
   }
 
   /**
-   * Ends the current phase.
+   * Ends the current phase immediately.
+   * @see {@linkcode PhaseManager.shiftPhase} Function to skip the next upcoming phase
    */
   endPhase() {
     this.scene.phaseManager.getCurrentPhase()?.end();
