@@ -75,7 +75,7 @@ export class GameWrapper {
 
   /**
    * Initialize the given {@linkcode BattleScene} and override various properties to avoid crashes with headless games.
-   * @param scene - The {@linkcode BattleScene} to initialize.
+   * @param scene - The {@linkcode BattleScene} to initialize
    * @returns A Promise that resolves once the initialization process has completed.
    */
   // TODO: is asset loading & method overriding actually needed for a headless renderer?
