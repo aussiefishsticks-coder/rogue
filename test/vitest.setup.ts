@@ -1,5 +1,5 @@
 import "vitest-canvas-mock";
-import { clearAllTimeouts } from "#test/test-utils/interval-helper";
+import { PromptHandler } from "#test/test-utils/helpers/prompt-handler";
 import { initTests } from "#test/test-utils/test-file-initialization";
 import { afterAll, afterEach, beforeAll, vi } from "vitest";
 
@@ -59,15 +59,15 @@ afterAll(() => {
 });
 
 afterEach(() => {
-  clearAllTimeouts();
+  clearInterval(PromptHandler.runInterval);
 });
 
 process.on("uncaughtException", err => {
-  clearAllTimeouts();
+  clearInterval(PromptHandler.runInterval);
   throw err;
 });
 
 process.on("unhandledRejection", err => {
-  clearAllTimeouts();
+  clearInterval(PromptHandler.runInterval);
   throw err;
 });

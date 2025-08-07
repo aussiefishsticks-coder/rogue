@@ -2,7 +2,6 @@ import type { AwaitableUiHandler } from "#app/ui/awaitable-ui-handler";
 import { UiMode } from "#enums/ui-mode";
 import type { GameManager } from "#test/test-utils/game-manager";
 import { GameManagerHelper } from "#test/test-utils/helpers/game-manager-helper";
-import { setTempInterval } from "#test/test-utils/interval-helper";
 import type { PhaseString } from "#types/phase-types";
 import chalk from "chalk";
 import { type MockInstance, vi } from "vitest";
@@ -49,6 +48,8 @@ export class PromptHandler extends GameManagerHelper {
   /** The original `setModeInternal` function, stored for use in {@linkcode setMode}. */
   private originalSetModeInternal: (typeof this.game.scene.ui)["setModeInternal"];
 
+  public static runInterval?: NodeJS.Timeout;
+
   constructor(game: GameManager) {
     super(game);
     this.originalSetModeInternal = this.game.scene.ui["setModeInternal"];
@@ -60,8 +61,7 @@ export class PromptHandler extends GameManagerHelper {
     ).mockImplementation((...args) => this.setMode(args));
 
     // Set an interval to repeatedly check the current prompt.
-    // TODO: Ideally we would find a way NOT for this to use a prompt check...
-    setTempInterval(() => this.doPromptCheck());
+    PromptHandler.runInterval = setInterval(() => this.doPromptCheck());
   }
 
   /**
