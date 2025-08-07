@@ -34,7 +34,7 @@ describe("Moves - Parting Shot", () => {
     game.override.enemySpecies(SpeciesId.POOCHYENA).ability(AbilityId.PRANKSTER);
     await game.classicMode.startBattle([SpeciesId.MURKROW, SpeciesId.MEOWTH]);
 
-    const enemyPokemon = game.scene.getEnemyPokemon()!;
+    const enemyPokemon = game.field.getEnemyPokemon();
     expect(enemyPokemon).toBeDefined();
 
     game.move.select(MoveId.PARTING_SHOT);
@@ -49,7 +49,7 @@ describe("Moves - Parting Shot", () => {
     game.override.enemySpecies(SpeciesId.GHOLDENGO).enemyAbility(AbilityId.GOOD_AS_GOLD);
     await game.classicMode.startBattle([SpeciesId.MURKROW, SpeciesId.MEOWTH]);
 
-    const enemyPokemon = game.scene.getEnemyPokemon()!;
+    const enemyPokemon = game.field.getEnemyPokemon();
     expect(enemyPokemon).toBeDefined();
 
     game.move.select(MoveId.PARTING_SHOT);
@@ -92,8 +92,8 @@ describe("Moves - Parting Shot", () => {
       game.doSelectPartyPokemon(3);
 
       // set up done
-      await game.phaseInterceptor.to("TurnInitPhase", false);
-      const enemyPokemon = game.scene.getEnemyPokemon()!;
+      await game.phaseInterceptor.to(TurnInitPhase, false);
+      const enemyPokemon = game.field.getEnemyPokemon();
       expect(enemyPokemon).toBeDefined();
 
       expect(enemyPokemon.getStatStage(Stat.ATK)).toBe(-6);
@@ -116,7 +116,7 @@ describe("Moves - Parting Shot", () => {
       game.override.enemySpecies(SpeciesId.ALTARIA).enemyAbility(AbilityId.NONE).enemyMoveset([MoveId.MIST]);
       await game.classicMode.startBattle([SpeciesId.SNORLAX, SpeciesId.MEOWTH]);
 
-      const enemyPokemon = game.scene.getEnemyPokemon()!;
+      const enemyPokemon = game.field.getEnemyPokemon();
       expect(enemyPokemon).toBeDefined();
 
       game.move.select(MoveId.PARTING_SHOT);
@@ -135,8 +135,7 @@ describe("Moves - Parting Shot", () => {
       game.override.enemySpecies(SpeciesId.TENTACOOL).enemyAbility(AbilityId.CLEAR_BODY);
       await game.classicMode.startBattle([SpeciesId.SNORLAX, SpeciesId.MEOWTH]);
 
-      const enemyPokemon = game.scene.getEnemyPokemon()!;
-      expect(enemyPokemon).toBeDefined();
+      const enemyPokemon = game.field.getEnemyPokemon();
 
       game.move.select(MoveId.PARTING_SHOT);
 
@@ -149,7 +148,24 @@ describe("Moves - Parting Shot", () => {
 
   it.todo(
     // TODO: fix this bug to pass the test!
-    "should lower stats without failing if no alive party members available to switch",
+    "Parting shot should de-buff and not fail if no party available to switch - party size 1",
+    async () => {
+      await game.classicMode.startBattle([SpeciesId.MURKROW]);
+
+      const enemyPokemon = game.field.getEnemyPokemon();
+
+      game.move.select(MoveId.PARTING_SHOT);
+
+      await game.phaseInterceptor.to(BerryPhase, false);
+      expect(enemyPokemon.getStatStage(Stat.ATK)).toBe(-1);
+      expect(enemyPokemon.getStatStage(Stat.SPATK)).toBe(-1);
+      expect(game.scene.getPlayerField()[0].species.speciesId).toBe(SpeciesId.MURKROW);
+    },
+  );
+
+  it.todo(
+    // TODO: fix this bug to pass the test!
+    "Parting shot regularly not fail if no party available to switch - party fainted",
     async () => {
       await game.classicMode.startBattle([SpeciesId.MURKROW, SpeciesId.MEOWTH]);
 

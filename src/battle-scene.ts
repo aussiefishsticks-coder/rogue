@@ -663,9 +663,7 @@ export class BattleScene extends SceneBase {
     this.ui = ui;
     ui.setup();
 
-    this.phaseManager.pushNew("LoginPhase");
-    this.phaseManager.pushNew("TitlePhase");
-
+    this.phaseManager.toTitleScreen(true);
     this.phaseManager.shiftPhase();
   }
 
@@ -3538,6 +3536,7 @@ export class BattleScene extends SceneBase {
       this.gameMode.hasMysteryEncounters &&
       battleType === BattleType.WILD &&
       !this.gameMode.isBoss(waveIndex) &&
+      waveIndex % 10 !== 1 &&
       waveIndex < highestMysteryEncounterWave &&
       waveIndex > lowestMysteryEncounterWave
     );
