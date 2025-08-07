@@ -44,7 +44,7 @@ describe("Test Utils - PromptHandler", () => {
         phaseManager: {
           getCurrentPhase: () =>
             ({
-              phaseName: "testDialoguePhase",
+              phaseName: "CommandPhase",
             }) as unknown as Phase,
         },
       },
@@ -67,7 +67,7 @@ describe("Test Utils - PromptHandler", () => {
   }
 
   describe("setMode", () => {
-    it("should wrap and pass along original function arguments", async () => {
+    it("should wrap and pass along original function arguments from setModeInternal", async () => {
       const setModeSpy = vi.spyOn(promptHandler as any, "setMode");
       promptHandler["game"].scene.ui["setModeInternal"](UiMode.PARTY, false, false, false, []);
 
@@ -75,7 +75,7 @@ describe("Test Utils - PromptHandler", () => {
       expect(setModeCallback).toHaveBeenCalledAfter(setModeSpy);
     });
 
-    it("should call PhaseInterceptor.checkMode", async () => {
+    it("should call PhaseInterceptor.checkMode if current phase in `endBySetMode`", async () => {
       promptHandler["game"].scene.ui["setModeInternal"](UiMode.PARTY, false, false, false, []);
 
       expect(checkModeCallback).toHaveBeenCalledOnce();
