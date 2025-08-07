@@ -8,7 +8,7 @@ import type { PhaseInterceptor } from "#test/test-utils/phase-interceptor";
 import type { UI } from "#ui/ui";
 import { beforeAll, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
-describe("Utils - PromptHandler", () => {
+describe("Test Utils - PromptHandler", () => {
   let promptHandler: PromptHandler;
   let handler: AwaitableUiHandler;
 

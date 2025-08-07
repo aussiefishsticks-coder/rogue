@@ -52,7 +52,7 @@ describe("Utils - Phase Interceptor - Integration", () => {
 
   it("should not break when phase ended early via prompt", async () => {
     await game.classicMode.startBattle([SpeciesId.REGIELEKI]);
-    game.onNextPrompt("CommandPhase", UiMode.FIGHT, () => {
+    game.onNextPrompt("CommandPhase", UiMode.COMMAND, () => {
       game.endPhase();
     });
 

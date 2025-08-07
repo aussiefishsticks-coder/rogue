@@ -74,15 +74,17 @@ export class PhaseInterceptor {
     // TODO: remove bangs once signature is updated
     let currentPhase: Phase = pm.getCurrentPhase()!;
 
+    let didLog = false;
+
     // NB: This has to use an interval to wait for UI prompts to activate.
     // TODO: Rework after UI rework
     await vi.waitUntil(
       async () => {
         // If we were interrupted by a UI prompt, we assume that the calling code will queue inputs to
         // end the current phase manually, so we just wait for the phase to end from the caller.
-        if (this.state === "interrupted") {
+        if (this.state === "interrupted" && !didLog) {
           this.doLog("PhaseInterceptor.to: Waiting for phase to end after being interrupted!");
-          await setTimeout(50);
+          didLog = true;
           return false;
         }
 

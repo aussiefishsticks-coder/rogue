@@ -61,6 +61,9 @@ export class PromptHandler extends GameManagerHelper {
     ).mockImplementation((...args) => this.setMode(args));
 
     // Set an interval to repeatedly check the current prompt.
+    if (PromptHandler.runInterval) {
+      throw new Error("Prompt handler run interval was not properly cleared on test end!");
+    }
     PromptHandler.runInterval = setInterval(() => this.doPromptCheck());
   }
 
@@ -94,7 +97,6 @@ export class PromptHandler extends GameManagerHelper {
     }
 
     const prompt = this.prompts[0];
-    this.doLog("Checking prompts...");
 
     // remove expired prompts
     if (prompt.expireFn?.()) {

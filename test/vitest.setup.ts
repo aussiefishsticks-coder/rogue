@@ -60,14 +60,17 @@ afterAll(() => {
 
 afterEach(() => {
   clearInterval(PromptHandler.runInterval);
+  PromptHandler.runInterval = undefined;
 });
 
 process.on("uncaughtException", err => {
   clearInterval(PromptHandler.runInterval);
+  PromptHandler.runInterval = undefined;
   throw err;
 });
 
 process.on("unhandledRejection", err => {
   clearInterval(PromptHandler.runInterval);
+  PromptHandler.runInterval = undefined;
   throw err;
 });
