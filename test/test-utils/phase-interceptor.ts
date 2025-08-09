@@ -99,7 +99,7 @@ export class PhaseInterceptor {
         currentPhase = pm.getCurrentPhase()!;
         // TODO: Remove proof-of-concept error throw after signature update
         if (!currentPhase) {
-          throw new Error("currentPhase is null after being started! aaaaaaaaaaa");
+          throw new Error("currentPhase is null after being started!");
         }
 
         if (currentPhase.is(this.target)) {
