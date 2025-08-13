@@ -1,7 +1,7 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.0.0/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.1.4/schema.json",
   "vcs": {
-    "enabled": false,
+    "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true,
     "defaultBranch": "beta"
@@ -20,12 +20,10 @@
     "includes": [
       "**",
       "!**/dist/**/*",
-      "!**/build/**/*",
       "!**/coverage/**/*",
       "!**/public/**/*",
       "!**/.github/**/*",
       "!**/node_modules/**/*",
-      "!**/.vscode/**/*",
       "!**/typedoc/**/*",
       // TODO: lint css and html?
       "!**/*.css",
@@ -54,7 +52,7 @@
     "rules": {
       "recommended": true,
       "correctness": {
-        "noUndeclaredVariables": "off",
+        "noUndeclaredVariables": "error",
         "noUnusedVariables": "error",
         "noSwitchDeclarations": "error",
         "noVoidTypeReturn": "error",
@@ -67,6 +65,11 @@
         "noPrivateImports": "error"
       },
       "style": {
+        "useCollapsedIf": "error",
+        "noDoneCallback": "error",
+        "noSubstr": "error",
+        "noYodaExpression": "error",
+        "useForOf": "error",
         "useEnumInitializers": "off", // large enums like Moves/Species would make this cumbersome
         "useBlockStatements": {
           "level": "error",
@@ -83,7 +86,7 @@
           "level": "warn",
           "fix": "none"
         },
-        "useSingleVarDeclarator": "off",
+        "useSingleVarDeclarator": "error",
         "useNodejsImportProtocol": "off",
         "useTemplate": "off", // string concatenation is faster: https://stackoverflow.com/questions/29055518/are-es6-template-literals-faster-than-string-concatenation
         "useAsConstAssertion": "error",
@@ -110,18 +113,19 @@
         // This can likely be enabled for all non-utils files once these are eventually reworked, but until then we leave it off.
         "noExplicitAny": "off",
         "noAssignInExpressions": "off",
-        "noPrototypeBuiltins": "off",
+        "noPrototypeBuiltins": "off", // TOZO: consider enabling?
         "noFallthroughSwitchClause": "error", // Prevents accidental automatic fallthroughs in switch cases (use disable comment if needed)
         "noImplicitAnyLet": "warn", // TODO: Refactor and make this an error
         "noRedeclare": "info", // TODO: Refactor and make this an error
-        "noGlobalIsNan": "off",
+        "noGlobalIsNan": "error",
         "noAsyncPromiseExecutor": "warn", // TODO: Refactor and make this an error
         "noVar": "error",
         "noDocumentCookie": "off" // Firefox has minimal support for the "Cookie Store API"
       },
       "complexity": {
+        "noUselessStringConcat": "error",
         "noExcessiveCognitiveComplexity": "info", // TODO: Refactor and make this an error
-        "useLiteralKeys": "off",
+        "useLiteralKeys": "off", // TODO: enable?
         "noForEach": "off", // Foreach vs for of is not that simple.
         "noUselessSwitchCase": "off", // Explicit > Implicit
         "noUselessConstructor": "error",
@@ -132,13 +136,16 @@
       },
       "performance": {
         "noNamespaceImport": "error",
-        "noDelete": "error"
+        "noDelete": "error",
+        "noBarrelFile": "error"
       },
       "nursery": {
+        "useSingleJsDocAsterisk": "error",
+        "useUnifiedTypeSignature": "error",
         "useAdjacentGetterSetter": "error",
         "noConstantBinaryExpression": "error",
         "noTsIgnore": "error",
-        "noAwaitInLoop": "off",
+        "noAwaitInLoop": "off", // we do this a lot
         "useJsonImportAttribute": "off", // "Import attributes are only supported when the '--module' option is set to 'esnext', 'node18', 'nodenext', or 'preserve'. ts(2823)"
         "useIndexOf": "error",
         "useObjectSpread": "error",
@@ -153,6 +160,7 @@
       "quoteStyle": "double",
       "arrowParentheses": "asNeeded"
     },
+    "globals": ["Phaser"],
     "parser": {
       "jsxEverywhere": false
     }
