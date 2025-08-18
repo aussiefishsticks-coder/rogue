@@ -4987,7 +4987,7 @@ export abstract class Pokemon extends Phaser.GameObjects.Container {
         this.setFrameRate(0);
         break;
       case StatusEffect.BURN:
-        this.setFrameRate(12);
+        this.setFrameRate(14);
         break;
       case StatusEffect.FAINT:
         break;
