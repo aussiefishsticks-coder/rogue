@@ -9,15 +9,15 @@ import {
   SingleTypeChallenge,
 } from "#data/challenge";
 import { Challenges } from "#enums/challenges";
+import { HeldItemId } from "#enums/held-item-id";
 import { PlayerGender } from "#enums/player-gender";
 import { getShortenedStatKey, Stat } from "#enums/stat";
-import { TurnHeldItemTransferModifier } from "#modifiers/modifier";
+import type { Pokemon } from "#field/pokemon";
 import type { ConditionFn } from "#types/common";
 import { isNuzlockeChallenge } from "#utils/challenge-utils";
 import { NumberHolder } from "#utils/common";
 import { toCamelCase } from "#utils/strings";
 import i18next from "i18next";
-import type { Modifier } from "typescript";
 
 export enum AchvTier {
   COMMON,
@@ -178,16 +178,16 @@ export class LevelAchv extends Achv {
   }
 }
 
-export class ModifierAchv extends Achv {
+export class HeldItemAchv extends Achv {
   constructor(
     localizationKey: string,
     name: string,
     description: string,
     iconImage: string,
     score: number,
-    modifierFunc: (modifier: Modifier) => boolean,
+    pokemonFunc: (pokemon: Pokemon) => boolean,
   ) {
-    super(localizationKey, name, description, iconImage, score, (args: any[]) => modifierFunc(args[0] as Modifier));
+    super(localizationKey, name, description, iconImage, score, (args: any[]) => pokemonFunc(args[0] as Pokemon));
   }
 }
 
@@ -494,13 +494,13 @@ export const achvs = {
     25,
   ).setSecret(true),
   SPLICE: new Achv("splice", "", "splice.description", "dna_splicers", 10),
-  MINI_BLACK_HOLE: new ModifierAchv(
+  MINI_BLACK_HOLE: new HeldItemAchv(
     "miniBlackHole",
     "",
     "miniBlackHole.description",
     "mini_black_hole",
     25,
-    modifier => modifier instanceof TurnHeldItemTransferModifier,
+    pokemon => pokemon.heldItemManager.hasItem(HeldItemId.MINI_BLACK_HOLE),
   ).setSecret(),
   CATCH_MYTHICAL: new Achv("catchMythical", "", "catchMythical.description", "strange_ball", 50).setSecret(),
   CATCH_SUB_LEGENDARY: new Achv("catchSubLegendary", "", "catchSubLegendary.description", "rb", 75).setSecret(),

@@ -1,16 +1,16 @@
 import { globalScene } from "#app/global-scene";
 import { getPokemonNameWithAffix } from "#app/messages";
+import { allHeldItems } from "#data/data-lists";
 import type { SpeciesFormChange } from "#data/pokemon-forms";
 import { AbilityId } from "#enums/ability-id";
 import { Challenges } from "#enums/challenges";
-import { FormChangeItem } from "#enums/form-change-item";
+import type { FormChangeItem } from "#enums/held-item-id";
 import { MoveId } from "#enums/move-id";
 import { SpeciesFormKey } from "#enums/species-form-key";
 import { StatusEffect } from "#enums/status-effect";
 import type { TimeOfDay } from "#enums/time-of-day";
 import { WeatherType } from "#enums/weather-type";
 import type { Pokemon } from "#field/pokemon";
-import type { PokemonFormChangeItemModifier } from "#modifiers/modifier";
 import { type Constructor, coerceArray } from "#utils/common";
 import { toCamelCase } from "#utils/strings";
 import i18next from "i18next";
@@ -70,24 +70,20 @@ export class SpeciesFormChangeItemTrigger extends SpeciesFormChangeTrigger {
     this.active = active;
     this.description = this.active
       ? i18next.t("pokemonEvolutions:forms.item", {
-          item: i18next.t(`modifierType:FormChangeItem.${FormChangeItem[this.item]}`),
+          item: allHeldItems[item].name,
         })
       : i18next.t("pokemonEvolutions:forms.deactivateItem", {
-          item: i18next.t(`modifierType:FormChangeItem.${FormChangeItem[this.item]}`),
+          item: allHeldItems[item].name,
         });
   }
 
   canChange(pokemon: Pokemon): boolean {
-    return !!globalScene.findModifier(r => {
-      // Assume that if m has the `formChangeItem` property, then it is a PokemonFormChangeItemModifier
-      const m = r as PokemonFormChangeItemModifier;
-      return (
-        "formChangeItem" in m &&
-        m.pokemonId === pokemon.id &&
-        m.formChangeItem === this.item &&
-        m.active === this.active
-      );
-    });
+    const matchItem = pokemon.heldItemManager.heldItems[this.item];
+    if (!matchItem) {
+      return false;
+    }
+    console.log("CAN CHANGE FORMS:", matchItem.active === this.active);
+    return matchItem.active === this.active;
   }
 }
 
