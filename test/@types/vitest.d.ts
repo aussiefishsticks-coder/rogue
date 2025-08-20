@@ -1,6 +1,7 @@
-import type { TerrainType } from "#app/data/terrain";
+import type { Phase } from "#app/phase";
 import type Overrides from "#app/overrides";
 import type { ArenaTag } from "#data/arena-tag";
+import type { TerrainType } from "#data/terrain";
 import type { PositionalTag } from "#data/positional-tags/positional-tag";
 import type { AbilityId } from "#enums/ability-id";
 import type { ArenaTagSide } from "#enums/arena-tag-side";
@@ -20,6 +21,7 @@ import type { toHaveEffectiveStatOptions } from "#test/test-utils/matchers/to-ha
 import type { toHavePositionalTagOptions } from "#test/test-utils/matchers/to-have-positional-tag";
 import type { expectedStatusType } from "#test/test-utils/matchers/to-have-status-effect";
 import type { toHaveTypesOptions } from "#test/test-utils/matchers/to-have-types";
+import type { PhaseString } from "#types/phase-types";
 import type { TurnMove } from "#types/turn-move";
 import type { AtLeastOne } from "#types/type-helpers";
 import type { toDmgValue } from "utils/common";
@@ -39,6 +41,12 @@ declare module "vitest" {
     toEqualArrayUnsorted(expected: T[]): void;
 
     // #region Arena Matchers
+
+    /**
+     * Check if the currently running {@linkcode Phase} is of the given type.
+     * @param expectedPhase - The expected {@linkcode PhaseString}
+     */
+    toBeAtPhase(expectedPhase: PhaseString): void;
 
     /**
      * Check whether the current {@linkcode WeatherType} is as expected.
